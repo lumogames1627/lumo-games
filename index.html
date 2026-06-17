@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo Games — Small games built around one perfect moment</title>
+<meta name="description" content="Lumo Games is an independent studio. Our first game, SHOT UP!, is about one thing: hold your fire, let them pile up, then clear the whole screen in a single shot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c1626; --ink-soft:#3a4a63; --paper:#eef5ff; --line:#d6e3f5;
+    --sky-1:#0a2a55; --sky-2:#2f6fc0; --sky-3:#73b8f2;
+    --glow:#62e3ff; --gold:#ffc23d; --field:#67d36a;
+    --disp:"Space Grotesk", system-ui, sans-serif;
+    --body:"Inter", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+    --logo:"Fredoka", system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--disp);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--glow)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:radial-gradient(120% 90% at 80% -10%, #3f86d6 0%, #1b4d92 45%, #0a2a55 100%);}
+  .hero .wrap{position:relative;z-index:2;padding:88px 24px 96px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{font-family:var(--disp);font-weight:700;letter-spacing:.04em;font-size:18px;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:13px;height:13px;border-radius:50%;background:var(--glow);box-shadow:0 0 16px 2px var(--glow)}
+  .nav{display:flex;gap:26px;font-family:var(--disp);font-size:14px;font-weight:500;opacity:.9}
+  .nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+  .hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(38px,6.2vw,68px);line-height:1.04;letter-spacing:-.01em;margin:26px 0 18px;max-width:14ch}
+  .hero h1 .lit{color:var(--glow)}
+  .lead{font-size:clamp(16px,2.1vw,20px);max-width:54ch;color:#d7e7ff}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{font-family:var(--disp);font-weight:600;font-size:15px;text-decoration:none;border-radius:12px;padding:13px 22px;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+  .btn-primary{background:var(--glow);color:#06243a;box-shadow:0 8px 24px -8px var(--glow)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .soon{font-size:11px;opacity:.6;font-family:var(--disp);letter-spacing:.1em;align-self:center}
+
+  /* signature: the single shot streak that clears the screen */
+  .streak{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .streak .line{position:absolute;left:-10%;top:62%;width:120%;height:2px;
+    background:linear-gradient(90deg,transparent, var(--glow) 30%, #fff 55%, var(--glow) 70%, transparent);
+    transform:rotate(-19deg);filter:drop-shadow(0 0 10px var(--glow));
+    transform-origin:left center;animation:sweep 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+  .streak .head{position:absolute;left:88%;top:30.5%;width:12px;height:12px;border-radius:50%;background:#fff;
+    box-shadow:0 0 22px 6px var(--glow);animation:fadein .6s ease 1s both}
+  @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .crystal{position:absolute;right:6%;bottom:-30px;width:min(300px,34vw);opacity:.95;z-index:1;
+    filter:drop-shadow(0 0 40px rgba(98,227,255,.35));animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 0}
+  .sec-eyebrow{margin-bottom:14px}
+  h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.01em;line-height:1.1}
+  .sub{color:var(--ink-soft);font-size:17px;max-width:60ch;margin-top:14px}
+
+  .game{background:linear-gradient(180deg,#0a2a55,#11366e);color:#fff}
+  .game .sec-eyebrow{color:var(--glow)}
+  .game h2{font-size:clamp(30px,5vw,52px)}
+  .logo-lockup{font-family:var(--logo);font-weight:700;font-style:normal;font-size:clamp(40px,8vw,76px);
+    letter-spacing:.02em;line-height:.9;transform:rotate(-3deg);display:inline-block;margin:6px 0 4px;
+    text-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .logo-lockup .up{color:var(--gold)}
+  .game .sub{color:#cfe3ff}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+  .card .ic{font-size:26px;margin-bottom:10px}
+  .card h3{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:6px}
+  .card p{font-size:14px;color:#bcd4f3;line-height:1.55}
+
+  /* idea / design note */
+  .idea .pull{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3.4vw,32px);line-height:1.3;
+    max-width:20ch;margin:8px 0 26px}
+  .idea .pull em{font-style:normal;color:#1366c8;position:relative;white-space:nowrap}
+  .idea .pull em:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;background:rgba(98,227,255,.35);z-index:-1;border-radius:4px}
+  .rhythm{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:8px}
+  .rhythm>div{padding:26px}
+  .rhythm .a{background:#fff7e9}
+  .rhythm .b{background:#e9f6ff;border-left:1px solid var(--line)}
+  .rhythm h4{font-family:var(--disp);font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .rhythm p{font-size:15px}
+
+  /* about / build */
+  .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .stack{display:flex;flex-direction:column;gap:18px}
+  .meta{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:10px}
+  .meta li{display:flex;gap:12px;font-size:15px;align-items:baseline}
+  .meta b{font-family:var(--disp);min-width:96px;color:var(--ink-soft);font-weight:600;font-size:13px;letter-spacing:.04em}
+
+  footer{background:var(--ink);color:#aebfd8;padding:54px 0 40px;font-size:14px}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center}
+  footer a{color:#cfe0f7;text-decoration:none}footer a:hover{color:#fff}
+  footer .fb{font-family:var(--disp);font-weight:700;color:#fff;font-size:16px}
+
+  @media (max-width:760px){
+    .nav{display:none}
+    .features{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr;gap:30px}
+    .rhythm{grid-template-columns:1fr}
+    .rhythm .b{border-left:none;border-top:1px solid var(--line)}
+    .crystal{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .streak .line,.streak .head,.crystal{animation:none}
+    .streak .line{clip-path:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="streak"><span class="line"></span><span class="head"></span></div>
+  <svg class="crystal" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="rgba(10,30,60,.55)" stroke-width="2" stroke-linejoin="round">
+      <path d="M70 40 L96 70 L96 210 L60 210 L44 78 Z" fill="#3f86d6"/>
+      <path d="M96 70 L130 92 L130 210 L96 210 Z" fill="#73b8f2"/>
+      <path d="M70 40 L96 70 L44 78 Z" fill="#9fd2f7"/>
+      <path d="M118 96 L150 120 L150 214 L130 214 L130 100 Z" fill="#2f6fc0"/>
+      <path d="M118 96 L150 120 L128 124 Z" fill="#8ec7f5"/>
+      <path d="M40 150 L68 168 L62 220 L36 220 L26 168 Z" fill="#5aa3e6"/>
+      <path d="M40 150 L68 168 L26 168 Z" fill="#a7d6f8"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span>Lumo Games</div>
+      <nav class="nav">
+        <a href="#game">SHOT UP!</a>
+        <a href="#idea">The idea</a>
+        <a href="#studio">Studio</a>
+      </nav>
+    </div>
+    <p class="eyebrow">Independent game studio</p>
+    <h1>Small games built around <span class="lit">one perfect moment.</span></h1>
+    <p class="lead">We make quick, satisfying arcade games. Our first one, SHOT UP!, is about a single feeling: hold your fire, let the enemies pile up — then clear the whole screen in one shot.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#game">Meet SHOT UP! →</a>
+      <a class="btn btn-ghost" href="#">Google Play</a>
+      <span class="soon">Coming soon</span>
+    </div>
+  </div>
+</header>
+
+<section class="game" id="game">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow">Now in development</p>
+    <div class="logo-lockup">SHOT <span class="up">UP!</span></div>
+    <p class="sub">A slingshot arcade game. Pull back, aim, release. Enemies parachute down toward your crystal — skewer them onto your shot, string up a whole row, and sweep them off the screen at once.</p>
+    <div class="features">
+      <div class="card"><div class="ic">🎯</div><h3>Pull &amp; release</h3><p>Drag anywhere to aim a slingshot. The harder you pull, the farther and faster the shot flies.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Skewer the row</h3><p>Shots don't pop one enemy — they pierce and collect. Time it right and a single shot clears a whole line.</p></div>
+      <div class="card"><div class="ic">💎</div><h3>Defend the crystal</h3><p>Let one through and the crystal cracks. Three hits and it shatters. Every shot is a small last stand.</p></div>
+      <div class="card"><div class="ic">🏆</div><h3>Missions</h3><p>Bite-size goals each run feed coins back into upgrades — a reason for one more try.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Effect skins</h3><p>Collectible shots that trail petals, flames, stars or galaxies. Pure flair, earned with coins.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>It speeds up</h3><p>Every thousand points the swarm gets faster and messier. The pressure is the point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="idea" id="idea">
+  <div class="wrap">
+    <p class="eyebrow sec-eyebrow" style="color:#1366c8">The idea</p>
+    <h2>It isn't a shooter. It's a release valve.</h2>
+    <p class="pull">The fun isn't shooting — it's the <em>tension, then the release</em> of clearing it all at once.</p>
+    <div class="rhythm">
+      <div class="a">
+        <h4>The tension</h4>
+        <p>Enemies slow to a crawl right above the crystal, so the screen fills up and your nerve is tested. Wait too long and you lose. Fire too early and you waste the shot.</p>
+      </div>
+      <div class="b">
+        <h4>The release</h4>
+        <p>Then one well-aimed sweep takes the whole row off the board — hit-stop, sound and a flash all landing together. The bigger the gap between fear and relief, the better it feels.</p>
+      </div>
+    </div>
+    <p class="sub">Everything in the game serves that one swing: the crystal makes the stakes visible, the slowdown builds the pressure, the skewer mechanic turns survival into a satisfying clear.</p>
+  </div>
+</section>
+
+<section class="about" id="studio">
+  <div class="wrap grid2">
+    <div class="stack">
+      <p class="eyebrow sec-eyebrow" style="color:#1366c8">The studio</p>
+      <h2>One person, building in public.</h2>
+      <p class="sub">Lumo Games is a solo studio making compact mobile games with a fast, modern, AI-assisted pipeline — design, code and art iterated in days, not months. SHOT UP! is the first release; the goal is simple games that nail one feeling and ship.</p>
+    </div>
+    <ul class="meta">
+      <li><b>Studio</b><span>Lumo Games — independent, solo</span></li>
+      <li><b>First title</b><span>SHOT UP! (arcade / casual)</span></li>
+      <li><b>Built with</b><span>HTML5 Canvas, packaged for Android &amp; iOS with Capacitor</span></li>
+      <li><b>Platforms</b><span>Android first, iOS to follow</span></li>
+      <li><b>Status</b><span>In development · 2026</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <div class="fb">Lumo Games</div>
+      <div style="margin-top:6px;opacity:.7">© 2026 Lumo Games. All rights reserved.</div>
+    </div>
+    <div style="display:flex;gap:24px">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:lumogames1627@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
